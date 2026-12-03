@@ -5,4 +5,4 @@ The site has some quick cards for the main characters, a short section talking a
 
 If you want to check it out, just download the files and double-click `index.html` to open it in whatever browser you use. That's really all there is to it.
 
-I'm not taking this project too seriously since it was mostly just for fun, though I might come back to it later to throw in actual character images, sound effects, a few more Spider-People, or maybe some difficulty modes for the game. It'd also be cool to push the comic-book vibe a bit further with the design, but for now, it's just a chill tribute to one of my favorite animated movies.
+I'm not taking this project too seriously since it was mostly just for fun, though I might come back to it later to throw in actual character images, sound effects, a few more Spider-People, or maybe some difficulty modes for the game......(ofc after i learn some js and css,i am horible at these two languages).. It'd also be cool to push the comic-book vibe a bit further with the design, but for now, it's just a chill tribute to one of my favorite animated movies...hope u liked it :)
