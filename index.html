@@ -154,3 +154,185 @@
             user-select:none;
             display:none;
         }
+
+        #result{
+            margin-top:15px;
+            font-size:1.2rem;
+            color:#f9a8d4;
+        }
+
+        footer{
+            text-align:center;
+            padding:25px;
+            background:#111827;
+        }
+
+        footer p{
+            opacity:0.8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="hero">
+        <h1>SPIDER-VERSE</h1>
+
+        <p>
+            A fan page inspired by Spider-Man: Into the Spider-Verse.
+            Follow Miles Morales as he discovers his powers, meets Spider-People
+            from other dimensions, and learns that anyone can wear the mask.
+        </p>
+    </div>
+</header>
+
+<section>
+    <h2>THE SPIDER TEAM</h2>
+
+    <div class="character-grid">
+
+        <div class="card">
+            <h3>Miles Morales</h3>
+            <p>
+                A teenager from Brooklyn who gains spider powers and begins
+                his journey as the new Spider-Man.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Gwen Stacy</h3>
+            <p>
+                A skilled Spider-Woman from another universe who quickly
+                becomes one of Miles' closest allies.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Peter B. Parker</h3>
+            <p>
+                An older and more experienced Spider-Man who unexpectedly
+                becomes Miles' mentor.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>ABOUT THE MOVIE</h2>
+
+    <div class="about">
+        <p>
+            Spider-Man: Into the Spider-Verse brought a fresh comic-book style
+            to animation and introduced audiences to a multiverse full of
+            Spider-People. The movie stands out because of its unique visuals,
+            great soundtrack, and heartfelt story.
+        </p>
+
+        <br>
+
+        <p>
+            At its core, the film is about believing in yourself. Miles spends
+            much of the movie wondering whether he can truly be Spider-Man,
+            eventually learning that being a hero isn't about being perfect.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2>CATCH THE SPIDER</h2>
+
+    <div class="game-box">
+
+        <div class="stats">
+            <p>Score: <span id="score">0</span></p>
+            <p>Time: <span id="timer">30</span>s</p>
+        </div>
+
+        <button onclick="startGame()">Start Game</button>
+
+        <div id="gameArea">
+            <div id="spider">🕷️</div>
+        </div>
+
+        <p id="result"></p>
+
+    </div>
+</section>
+
+<footer>
+    <p>Made for fun • Spider-Verse Fan Page</p>
+</footer>
+
+<script>
+    const spider = document.getElementById("spider");
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+    const timerDisplay = document.getElementById("timer");
+    const resultDisplay = document.getElementById("result");
+
+    let score = 0;
+    let timeLeft = 30;
+    let gameRunning = false;
+
+    function moveSpider() {
+        const maxX = gameArea.clientWidth - 60;
+        const maxY = gameArea.clientHeight - 60;
+
+        spider.style.left = Math.random() * maxX + "px";
+        spider.style.top = Math.random() * maxY + "px";
+    }
+
+    spider.addEventListener("click", () => {
+        if (!gameRunning) return;
+
+        score++;
+        scoreDisplay.textContent = score;
+        moveSpider();
+    });
+
+    function startGame() {
+
+        if (gameRunning) return;
+
+        score = 0;
+        timeLeft = 30;
+
+        scoreDisplay.textContent = score;
+        timerDisplay.textContent = timeLeft;
+        resultDisplay.textContent = "";
+
+        spider.style.display = "block";
+        gameRunning = true;
+
+        moveSpider();
+
+        const moveInterval = setInterval(() => {
+            if (gameRunning) {
+                moveSpider();
+            }
+        }, 700);
+
+        const timerInterval = setInterval(() => {
+
+            timeLeft--;
+            timerDisplay.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+
+                clearInterval(timerInterval);
+                clearInterval(moveInterval);
+
+                spider.style.display = "none";
+                gameRunning = false;
+
+                resultDisplay.textContent =
+                    "Game Over! Final Score: " + score;
+            }
+
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
